@@ -1,4 +1,6 @@
 
+> 简体中文: [CLONE.zh-CN.md](./CLONE.zh-CN.md)
+
 
   **Markdown**
 

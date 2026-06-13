@@ -1,5 +1,7 @@
 # Contributing to this repository
 
+> 简体中文: [CONTRIBUTING.zh-CN.md](./CONTRIBUTING.zh-CN.md)
+
 ## Getting started
 
 Before you begin:

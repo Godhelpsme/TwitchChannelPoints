@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Twitch Miner WebUI</title>
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="https://static.twitchcdn.net/assets/favicon-32-e29e246c157142c94346.png">
+    <link href="/assets/webui.css" rel="stylesheet">
+    <script defer src="/assets/webui.js"></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <img src="/assets/banner.png" alt="Twitch Channel Points Miner">
+        </div>
+        <div class="top-actions">
+            <button type="button" class="button secondary" id="reloadButton">Reload</button>
+            <button type="button" class="button primary" id="generateAllButton">Generate all</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="accounts-pane">
+            <div class="pane-header">
+                <h1>Accounts</h1>
+                <button type="button" class="icon-button" id="newAccountButton" title="New account">+</button>
+            </div>
+            <div class="account-list" id="accountList"></div>
+        </aside>
+
+        <section class="editor-pane">
+            <div class="editor-title-row">
+                <div>
+                    <h2 id="editorTitle">New account</h2>
+                    <div class="status-strip" id="statusStrip"></div>
+                </div>
+                <div class="editor-actions">
+                    <button type="button" class="button secondary" id="deleteButton">Delete</button>
+                    <button type="button" class="button secondary" id="generateButton">Generate</button>
+                    <button type="submit" class="button primary" form="accountForm">Save</button>
+                </div>
+            </div>
+
+            <form id="accountForm" autocomplete="off">
+                <section class="form-band">
+                    <h3>Account</h3>
+                    <div class="field-grid">
+                        <label>
+                            Username
+                            <input type="text" name="username" id="username" placeholder="twitch_username" required>
+                        </label>
+                        <label>
+                            Analytics host
+                            <input type="text" name="analytics_host" id="analytics_host">
+                        </label>
+                        <label>
+                            Analytics port
+                            <input type="number" name="analytics_port" id="analytics_port" min="1" max="65535">
+                        </label>
+                        <label>
+                            Refresh minutes
+                            <input type="number" name="analytics_refresh" id="analytics_refresh" min="1" max="1440">
+                        </label>
+                        <label>
+                            Days shown
+                            <input type="number" name="analytics_days_ago" id="analytics_days_ago" min="1" max="5475">
+                        </label>
+                    </div>
+                    <div class="toggle-grid">
+                        <label><input type="checkbox" id="enabled"> Enabled</label>
+                        <label><input type="checkbox" id="enable_analytics"> Analytics</label>
+                        <label><input type="checkbox" id="claim_drops_startup"> Claim startup drops</label>
+                        <label><input type="checkbox" id="disable_at_in_nickname"> Chat mention without @</label>
+                        <label><input type="checkbox" id="disable_ssl_cert_verification"> Disable SSL checks</label>
+                    </div>
+                </section>
+
+                <section class="form-band">
+                    <h3>Targets</h3>
+                    <div class="split-fields">
+                        <label>
+                            Streamers
+                            <textarea id="streamers" rows="9" spellcheck="false"></textarea>
+                        </label>
+                        <label>
+                            Blacklist
+                            <textarea id="blacklist" rows="9" spellcheck="false"></textarea>
+                        </label>
+                    </div>
+                    <div class="field-grid compact-grid">
+                        <label class="checkbox-line"><input type="checkbox" id="followers"> Load followed channels</label>
+                        <label>
+                            Followers order
+                            <select id="followers_order">
+                                <option value="ASC">ASC</option>
+                                <option value="DESC">DESC</option>
+                            </select>
+                        </label>
+                        <label>
+                            Chat presence
+                            <select id="chat">
+                                <option value="ONLINE">ONLINE</option>
+                                <option value="ALWAYS">ALWAYS</option>
+                                <option value="OFFLINE">OFFLINE</option>
+                                <option value="NEVER">NEVER</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="check-group" id="priorityGroup" aria-label="Priority"></div>
+                </section>
+
+                <section class="form-band">
+                    <h3>Streamer settings</h3>
+                    <div class="toggle-grid">
+                        <label><input type="checkbox" id="make_predictions"> Predictions</label>
+                        <label><input type="checkbox" id="follow_raid"> Follow raids</label>
+                        <label><input type="checkbox" id="claim_drops"> Drops</label>
+                        <label><input type="checkbox" id="claim_moments"> Moments</label>
+                        <label><input type="checkbox" id="watch_streak"> Watch streak</label>
+                        <label><input type="checkbox" id="community_goals"> Community goals</label>
+                    </div>
+                </section>
+
+                <section class="form-band">
+                    <h3>Bet settings</h3>
+                    <div class="field-grid">
+                        <label>
+                            Strategy
+                            <select id="strategy"></select>
+                        </label>
+                        <label>
+                            Percentage
+                            <input type="number" id="percentage" min="0" max="100">
+                        </label>
+                        <label>
+                            Gap
+                            <input type="number" id="percentage_gap" min="0" max="100">
+                        </label>
+                        <label>
+                            Max points
+                            <input type="number" id="max_points" min="0">
+                        </label>
+                        <label>
+                            Minimum points
+                            <input type="number" id="minimum_points" min="0">
+                        </label>
+                        <label>
+                            Delay mode
+                            <select id="delay_mode"></select>
+                        </label>
+                        <label>
+                            Delay
+                            <input type="number" id="delay" min="0" step="0.1">
+                        </label>
+                        <label class="checkbox-line"><input type="checkbox" id="stealth_mode"> Stealth amount</label>
+                    </div>
+                    <div class="field-grid compact-grid">
+                        <label class="checkbox-line"><input type="checkbox" id="filter_enabled"> Filter</label>
+                        <label>
+                            Filter by
+                            <select id="filter_by"></select>
+                        </label>
+                        <label>
+                            Where
+                            <select id="filter_where"></select>
+                        </label>
+                        <label>
+                            Value
+                            <input type="number" id="filter_value" step="0.1">
+                        </label>
+                    </div>
+                </section>
+
+                <section class="form-band">
+                    <h3>Logs</h3>
+                    <div class="field-grid">
+                        <label>
+                            Console level
+                            <select id="console_level"></select>
+                        </label>
+                        <label>
+                            File level
+                            <select id="file_level"></select>
+                        </label>
+                        <label>
+                            Time zone
+                            <input type="text" id="time_zone" placeholder="America/Denver">
+                        </label>
+                    </div>
+                    <div class="toggle-grid">
+                        <label><input type="checkbox" id="save_logs"> Save logs</label>
+                        <label><input type="checkbox" id="less_logs"> Less logs</label>
+                        <label><input type="checkbox" id="console_username"> Username prefix</label>
+                        <label><input type="checkbox" id="emoji_logs"> Emoji</label>
+                        <label><input type="checkbox" id="colored_logs"> Colored output</label>
+                        <label><input type="checkbox" id="auto_clear_logs"> Rotate logs</label>
+                    </div>
+                </section>
+            </form>
+        </section>
+
+        <aside class="monitor-pane">
+            <div class="pane-header">
+                <h2>Monitor</h2>
+                <button type="button" class="button secondary" id="refreshLogButton">Refresh log</button>
+            </div>
+            <div class="monitor-stack">
+                <div class="metric">
+                    <span>Config</span>
+                    <strong id="configPath">-</strong>
+                </div>
+                <div class="metric">
+                    <span>Generated</span>
+                    <strong id="generatedPath">-</strong>
+                </div>
+                <div class="metric">
+                    <span>Runner</span>
+                    <strong id="runnerPath">-</strong>
+                </div>
+                <div class="metric">
+                    <span>Cookie</span>
+                    <strong id="cookiePath">-</strong>
+                </div>
+                <div class="metric">
+                    <span>Analytics files</span>
+                    <strong id="analyticsCount">0</strong>
+                </div>
+            </div>
+            <pre class="log-tail" id="logTail"></pre>
+        </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>

@@ -20,6 +20,10 @@
 
 <h1 align="center">https://github.com/rdavydov/Twitch-Channel-Points-Miner-v2</h1>
 
+<p align="center">
+<a href="./README.zh-CN.md">简体中文说明</a>
+</p>
+
 **Credits**
 - Main idea: https://github.com/gottagofaster236/Twitch-Channel-Points-Miner
 - ~~Bet system (Selenium): https://github.com/ClementRoyer/TwitchAutoCollect-AutoBet~~
@@ -659,6 +663,24 @@ Here's a concrete example. Let's suppose we have a bet that is opened with a tim
 - **FROM_START** with `delay=20`: The bet will be placed 20s after the bet is opened
 - **FROM_END** with `delay=20`: The bet will be placed 20s before the end of the bet (so 9mins 40s after the bet is opened)
 - **PERCENTAGE** with `delay=0.2`: The bet will be placed when the timer went down by 20% (so 2mins after the bet is opened)
+
+## WebUI
+You can configure multiple accounts and generate runner files from a local Flask web interface:
+
+```bash
+python3 webui.py --host 127.0.0.1 --port 5050
+```
+
+The WebUI stores account configuration in `webui_config/accounts.json` and generates runners in `generated_run/`. Use `generated_run/run_<username>.py` for one account or `generated_run/run_all.py` for all enabled accounts.
+
+## Proxy
+There is no built-in per-account proxy configuration yet. For simple setups, you can rely on standard environment variables before launching a runner:
+
+```bash
+HTTP_PROXY=http://127.0.0.1:7890 HTTPS_PROXY=http://127.0.0.1:7890 python3 generated_run/run_<username>.py
+```
+
+This usually affects HTTP requests made through `requests`, but it may not cover every connection type. PubSub WebSocket and IRC chat need explicit proxy handling for reliable support, so per-account proxy support should be implemented in code before relying on it for multi-account isolation.
 
 ## Analytics
 We have recently introduced a little frontend where you can show with a chart you points trend. The script will spawn a Flask web-server on your machine where you can select binding address and port.
