@@ -50,7 +50,7 @@ twitch_miner = TwitchChannelPointsMiner(
             disable_notification=True,                                              # Revoke the notification (sound/vibration)
         ),
         discord=Discord(
-            webhook_api="webhook_api="https://discord.com/api/webhooks/1346157817501057075/2NHbPv7CS0eV3uI4vgJVb7ENonnxXd39ZwWMU9yA4JiBj57xwz5hSYEyMOrPBirR4ABT",  # Discord Webhook URL
+            webhook_api="https://discord.com/api/webhooks/1346157817501057075/2NHbPv7CS0eV3uI4vgJVb7ENonnxXd39ZwWMU9yA4JiBj57xwz5hSYEyMOrPBirR4ABT",  # Discord Webhook URL
             events=[Events.STREAMER_ONLINE, Events.STREAMER_OFFLINE,
                     Events.CHAT_MENTION, Events.GAIN_FOR_WATCH, Events.GAIN_FOR_CLAIM],                                  # Only these events will be sent to the chat
         ),
